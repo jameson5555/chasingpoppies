@@ -158,5 +158,38 @@
     "thumbnailHeight": 960,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pho+Cao+7436+E+McDowell+Rd+Scottsdale+AZ+85257",
     "eventUrl": "https://www.facebook.com/events/1936082737368089/"
+  },
+  {
+    "slug": "hard-rock-night-cactus-jacks-2027",
+    "name": "Hard Rock Night",
+    "dateLabel": "January 23, 2027",
+    "month": "Jan",
+    "day": "23",
+    "year": "2027",
+    "timeLabel": "Saturday · 8:00 PM",
+    "startDate": "2027-01-23T20:00:00-07:00",
+    "organizer": {
+      "name": "Chasing Poppies",
+      "url": "https://chasingpoppies.com/"
+    },
+    "venue": "Cactus Jack’s Bar & Grill",
+    "venueLabel": "Cactus Jack’s",
+    "city": "Phoenix",
+    "state": "AZ",
+    "streetAddress": "4747 E Elliot Road, Suite 5",
+    "postalCode": "85044",
+    "description": "Chasing Poppies shares the bill with Avarist (8:00 PM), Tridon (8:45 PM), and Arizona’s 90’s Band (11:30 PM).",
+    "admission": "$10 cover",
+    "price": 10,
+    "age": "Chasing Poppies at 10:00 PM",
+    "flyer": "/images/20270123-cactus-jacks.webp",
+    "flyerWidth": 1248,
+    "flyerHeight": 1800,
+    "flyerAlt": "Hard Rock Night flyer for the January 23 show at Cactus Jack’s",
+    "thumbnail": "/images/20270123-cactus-jacks-thumb.webp",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 924,
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cactus+Jack%27s+4747+E+Elliot+Rd+Suite+5+Phoenix+AZ+85044",
+    "eventUrl": "https://www.facebook.com/events/1182560201394068/"
   }
 ]

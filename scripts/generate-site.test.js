@@ -116,23 +116,25 @@ test("organizer text is escaped in HTML and cannot break the JSON-LD script", ()
 });
 
 test("shows index distinguishes upcoming dates from past shows and links to each event", () => {
-  const html = showsPage(Date.parse("2026-11-09T12:00:00-07:00"));
+  const now = Date.parse("2026-11-09T12:00:00-07:00");
+  const upcoming = events.filter(event => !isArchived(event, now))
+    .sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate));
+  const html = showsPage(now);
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]));
   assert.deepEqual(data.map(item => item["@type"]), ["CollectionPage", "BreadcrumbList"]);
-  assert.equal(data[0].mainEntity.numberOfItems, 2);
-  assert.deepEqual(data[0].mainEntity.itemListElement.map(item => item.url), [
-    "https://chasingpoppies.com/shows/return-of-chasing-poppies-2026/",
-    "https://chasingpoppies.com/shows/az-winter-bliss-local-showcase-2026/"
-  ]);
+  assert.equal(data[0].mainEntity.numberOfItems, upcoming.length);
+  assert.deepEqual(data[0].mainEntity.itemListElement.map(item => item.url),
+    upcoming.map(event => `https://chasingpoppies.com/shows/${event.slug}/`));
   const past = html.slice(html.indexOf('<ul class="shows-archive">'));
-  assert.equal((past.match(/<li>/g) || []).length, 3);
-  assert.ok(!past.includes("return-of-chasing-poppies-2026"));
+  assert.equal((past.match(/<li>/g) || []).length, events.length - upcoming.length);
+  for (const event of upcoming) assert.ok(!past.includes(`href="/shows/${event.slug}/"`));
   assert.ok(past.indexOf("king-cherry-ep-release-2025") < past.indexOf("arizona-bike-week-2025"));
   for (const event of events) assert.ok(html.includes(`href="/shows/${event.slug}/"`));
 });
 
 test("shows index provides an honest empty state after the last event", () => {
-  const html = showsPage(Date.parse("2027-01-01T00:00:00-07:00"));
+  const latestShowTime = Math.max(...events.map(event => Date.parse(event.endDate || event.startDate)));
+  const html = showsPage(latestShowTime + 24 * 60 * 60 * 1000);
   assert.ok(html.includes("No upcoming shows announced yet"));
   assert.ok(!html.includes('<span class="stamp">Upcoming</span>'));
   assert.equal((html.match(/<li>/g) || []).length, events.length);

@@ -191,5 +191,38 @@
     "thumbnailHeight": 924,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cactus+Jack%27s+4747+E+Elliot+Rd+Suite+5+Phoenix+AZ+85044",
     "eventUrl": "https://www.facebook.com/events/1182560201394068/"
+  },
+  {
+    "slug": "hardwired-dune-room-2027",
+    "name": "Hardwired: A Tribute to Metallica",
+    "dateLabel": "February 27, 2027",
+    "month": "Feb",
+    "day": "27",
+    "year": "2027",
+    "timeLabel": "Saturday · 8:00 PM PST",
+    "startDate": "2027-02-27T20:00:00-08:00",
+    "organizer": {
+      "name": "FFA Touring LLC - The Dune Room",
+      "url": "https://duneroom.ticketsauce.com/"
+    },
+    "venue": "The Dune Room",
+    "city": "Indio",
+    "state": "CA",
+    "streetAddress": "82707 Miles Avenue",
+    "postalCode": "92201",
+    "description": "Chasing Poppies joins Hardwired as a special guest at The Dune Room in downtown Indio.",
+    "admission": "$17 advance (includes fees) · $20 at the door",
+    "price": 17,
+    "age": "All ages",
+    "flyer": "/images/20270227-dune-room.webp",
+    "flyerWidth": 1080,
+    "flyerHeight": 1080,
+    "flyerAlt": "Hardwired Metallica tribute flyer featuring special guest Chasing Poppies at The Dune Room",
+    "thumbnail": "/images/20270227-dune-room-thumb.webp",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 640,
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Dune+Room+82707+Miles+Ave+Indio+CA+92201",
+    "eventUrl": "https://www.facebook.com/events/1153615747417192/",
+    "ticketUrl": "https://duneroom.ticketsauce.com/e/hardwired-a-tribute-to-metallica-w-special-guest-c"
   }
 ]
